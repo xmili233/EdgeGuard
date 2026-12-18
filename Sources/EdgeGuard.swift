@@ -103,7 +103,7 @@ final class GuardPanel: NSPanel {
         }
         panel.contentView = strip
         showIcon()
-        item.button?.setAccessibilityLabel("ChatGPT 左栏防误触")
+        item.button?.setAccessibilityLabel("EdgeGuard")
         let menu = NSMenu()
         menu.delegate = self
         item.menu = menu
@@ -126,8 +126,8 @@ final class GuardPanel: NSPanel {
 
     private func showIcon() {
         let name = paused ? "pause.circle" : (hovering ? "shield.fill" : "shield.lefthalf.filled")
-        let image = NSImage(systemSymbolName: name, accessibilityDescription: "左栏防误触")
-            ?? NSImage(systemSymbolName: "shield", accessibilityDescription: "左栏防误触")
+        let image = NSImage(systemSymbolName: name, accessibilityDescription: "EdgeGuard")
+            ?? NSImage(systemSymbolName: "shield", accessibilityDescription: "EdgeGuard")
         image?.isTemplate = true
         item.button?.image = image
     }
@@ -138,7 +138,7 @@ final class GuardPanel: NSPanel {
             timer?.invalidate()
             timer = nil
             detach()
-            describe("已暂停")
+            describe("Paused")
             return
         }
         if timer == nil {
@@ -156,7 +156,7 @@ final class GuardPanel: NSPanel {
     private func describe(_ message: String) {
         guard state != message else { return }
         state = message
-        item.button?.toolTip = "ChatGPT 左栏防误触 · " + message
+        item.button?.toolTip = "EdgeGuard · " + message
     }
 
     private func detach() {
@@ -174,7 +174,7 @@ final class GuardPanel: NSPanel {
     private func applyInput(option: Bool, mouseDown: Bool) {
         if option {
             detach()
-            describe("临时放行")
+            describe("Guard bypassed")
             return
         }
         let now = ProcessInfo.processInfo.systemUptime
@@ -185,7 +185,7 @@ final class GuardPanel: NSPanel {
             if panel.isVisible { refreshUntil = now + 1.5 }
             detach()
             nextCheck = now + 0.35
-            describe("等待 ChatGPT 主窗口")
+            describe("Waiting for a ChatGPT window")
             return
         }
         let rect = target.strip(width: width)
@@ -197,7 +197,7 @@ final class GuardPanel: NSPanel {
             attachedID = target.id
         }
         nextCheck = now + 0.32
-        describe("已启用 · 左侧 \(Int(width)) 点")
+        describe("Active · \(Int(width)) pt")
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -207,29 +207,29 @@ final class GuardPanel: NSPanel {
             entry.target = self
             return entry
         }
-        _ = add("ChatGPT 左栏防误触")
+        _ = add("EdgeGuard")
         _ = add(state)
-        _ = add("按住 ⌥ 可临时放行点击和滚动")
+        _ = add("Hold Option to click or scroll at the edge")
         menu.addItem(.separator())
-        _ = add(paused ? "恢复防误触" : "暂停防误触", #selector(toggle))
-        add("显示遮挡范围", #selector(mark)).state = highlighted ? .on : .off
+        _ = add(paused ? "Resume Protection" : "Pause Protection", #selector(toggle))
+        add("Show Protected Area", #selector(mark)).state = highlighted ? .on : .off
         menu.addItem(.separator())
-        _ = add("遮挡宽度")
+        _ = add("Protected Width")
         for size in Self.widths {
-            let entry = add("\(size) 点", #selector(resize(_:)))
+            let entry = add("\(size) pt", #selector(resize(_:)))
             entry.state = Int(width) == size ? .on : .off
             entry.tag = size
         }
         menu.addItem(.separator())
-        let follow = add("随 ChatGPT 启动", #selector(toggleFollow))
+        let follow = add("Launch with ChatGPT", #selector(toggleFollow))
         switch followService.status {
         case .enabled: follow.state = .on
         case .requiresApproval:
             follow.state = .mixed
-            follow.title = "随 ChatGPT 启动（在系统设置中允许…）"
+            follow.title = "Launch with ChatGPT (Allow in System Settings…)"
         default: follow.state = .off
         }
-        _ = add("退出左栏防误触", #selector(quit))
+        _ = add("Quit EdgeGuard", #selector(quit))
     }
     @objc func toggleFollow() {
         do {
@@ -242,7 +242,7 @@ final class GuardPanel: NSPanel {
             }
         } catch {
             let alert = NSAlert(error: error)
-            alert.messageText = "未能更新随 ChatGPT 启动设置"
+            alert.messageText = "Couldn’t update the launch setting"
             alert.runModal()
         }
     }

@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 root="$(pwd -P)"
 build="$root/.build"
-app="$build/左栏防误触.app"
+app="$build/EdgeGuard.app"
 contents="$app/Contents"
 agent=local.edgeguard.follow
 min_os=$(/usr/bin/plutil -extract LSMinimumSystemVersion raw Resources/Info.plist)
@@ -26,4 +26,4 @@ xcrun swiftc "${swift_flags[@]}" Sources/EdgeGuard.swift -o "$contents/MacOS/Edg
 codesign --force --sign - --identifier "$agent" "$contents/Helpers/EdgeGuardWatcher"
 codesign --force --sign - "$app"
 codesign --verify --strict --deep --verbose=1 "$app"
-printf '构建完成  %s\n' "$app"
+printf 'Built %s\n' "$app"

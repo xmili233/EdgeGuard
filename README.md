@@ -1,31 +1,18 @@
-# EdgeGuard · 左栏防误触
+# EdgeGuard
 
-macOS 菜单栏工具，用于减少 ChatGPT 桌面版收起侧栏后，鼠标经过窗口左侧时误触展开的问题。工具会把一条近乎透明的窄条放在 ChatGPT 窗口左缘。切到其他应用后，仍露出的左缘继续受到保护，前面窗口的操作不受遮挡。
+Keep the ChatGPT Desktop sidebar closed when your pointer crosses the left edge of the window on macOS. You can still open it with the sidebar button or **⌘⇧S**.
 
-## 构建与安装
+## Install
 
-需要 macOS 14 或更高版本，以及带 Swift 6 的 Xcode 或 Command Line Tools。在仓库根目录运行以下命令。
+Requires macOS 14 or later and Swift 6.
 
 ```sh
+git clone https://github.com/xmili233/EdgeGuard.git
+cd EdgeGuard
 ./build.sh
+open -R .build/EdgeGuard.app
 ```
 
-构建脚本生成图标，编译主程序和启动助手，并对本地应用执行临时签名和校验。产物位于 `.build/左栏防误触.app`。构建不会安装、启动程序或注册后台服务。
+Drag **EdgeGuard** to Applications and open it. Click the shield in the menu bar to adjust the protected width or enable **Launch with ChatGPT**.
 
-把应用拖入「应用程序」后打开。更新已有安装时，先取消「随 ChatGPT 启动」并退出防误触工具，替换应用后再打开并重新勾选。这样可以让 macOS 重新注册新版助手。
-
-## 使用
-
-- 点击顶部菜单栏的盾牌可暂停防护、显示遮挡范围或修改宽度。宽度会保存在本机。
-- 窄条会拦截范围内的点击和滚动。按住 Option 可临时放行，左上角侧栏按钮仍可直接使用。
-- 勾选「随 ChatGPT 启动」后，登录时会有一个后台助手等待应用启动通知。退出 ChatGPT 时主程序一起退出，助手保留到下次启动。取消勾选可注销助手。
-- 卸载前取消「随 ChatGPT 启动」，退出工具，再把应用移到废纸篓。
-
-工具通过 macOS 窗口信息定位当前桌面上最靠前的 ChatGPT 主窗口，无需辅助功能或录屏权限。当前匹配的应用标识为 `com.openai.codex`。若客户端改变应用标识或调整悬停触发区域，需要重新核对适配情况。
-
-## 手动回归
-
-1. 收起 ChatGPT 侧栏，把鼠标移到左缘中段停留，确认侧栏保持收起，顶部盾牌变实心。
-2. 点击左侧 Dock 中的其他应用，再从 Dock 移回 ChatGPT 露出的左缘。确认侧栏未弹出，前面应用覆盖该区域时仍可点击。
-3. 快速切换窗口，最小化后恢复，检查遮挡条跟随窗口。按住 Option 和暂停防护时，检查左缘可操作。
-4. 修改宽度并启用随 ChatGPT 启动，退出再打开 ChatGPT，确认宽度保留且只有一个菜单栏图标。
+The narrow strip along the left edge also blocks clicks and scrolling. Hold **Option** to temporarily let them through.
