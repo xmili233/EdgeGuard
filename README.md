@@ -2,6 +2,8 @@
 
 Keep the ChatGPT Desktop sidebar closed when you reach for the Dock on the left side of your screen.
 
+**[Download EdgeGuard for macOS](https://github.com/xmili233/EdgeGuard/releases/latest/download/EdgeGuard-macOS.zip)** · ZIP · macOS 14 or later · Apple silicon and Intel
+
 ## The problem
 
 You collapse the sidebar in ChatGPT Desktop. Then you move your pointer left to open another app from the macOS Dock. **The sidebar pops back out before you even click the Dock icon.** Sometimes it gets stuck open, covering your conversation even after you’ve moved the pointer away and switched apps.
@@ -18,7 +20,10 @@ The protected strip (16 points wide by default) also blocks clicks and scrolling
 
 ## Install
 
-Requires macOS 14 or later and Swift 6.
+Unzip the download, drag **EdgeGuard.app** to **Applications**, and open it. Click the shield in the menu bar to adjust the protected width or enable **Launch with ChatGPT**.
+
+<details>
+<summary>Build from source with Swift 6</summary>
 
 ```sh
 git clone https://github.com/xmili233/EdgeGuard.git
@@ -27,4 +32,4 @@ cd EdgeGuard
 open -R .build/EdgeGuard.app
 ```
 
-Drag **EdgeGuard** to Applications and open it. Click the shield in the menu bar to show the protected area, adjust its width, or enable **Launch with ChatGPT**.
+</details>
