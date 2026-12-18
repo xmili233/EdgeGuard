@@ -1,26 +1,28 @@
-# EdgeGuard
+# EdgeGuard for macOS
 
-Keep the ChatGPT Desktop sidebar closed when you reach for the Dock on the left side of your screen.
+EdgeGuard is a free, open-source macOS menu bar app that stops the **ChatGPT Desktop sidebar from opening on hover** when you move your pointer to a left-side Dock.
 
-**[Download EdgeGuard for macOS](https://github.com/xmili233/EdgeGuard/releases/latest/download/EdgeGuard-macOS.zip)** · ZIP · macOS 14 or later · Apple silicon and Intel
+**[Download EdgeGuard for macOS](https://github.com/xmili233/EdgeGuard/releases/latest/download/EdgeGuard-macOS.zip)** · macOS 14 or later · Apple silicon and Intel · [Signed and notarized](https://github.com/xmili233/EdgeGuard/releases/latest)
 
-## The problem
+## Why does the ChatGPT sidebar reopen after I collapse it?
 
-You collapse the sidebar in ChatGPT Desktop. Then you move your pointer left to open another app from the macOS Dock. **The sidebar pops back out before you even click the Dock icon.** Sometimes it gets stuck open, covering your conversation even after you’ve moved the pointer away and switched apps.
+Collapsing the sidebar leaves a hover area along the left edge of the ChatGPT window. When you move your mouse left to launch another app from the Dock, you cross that area. **The sidebar can pop out before you click the Dock icon.** Sometimes it [gets stuck open](https://community.openai.com/t/add-toggle-in-app-settings-to-turn-on-off-left-sidebar-auto-open-and-hide/1390178) and covers your conversation even after you switch apps.
 
-Even with the sidebar collapsed, ChatGPT still responds to hovering along the window’s left edge. That puts the trigger directly in the path to the Dock.
+## How do I stop the sidebar from opening on hover?
 
-## How EdgeGuard works
+1. Unzip the download, drag **EdgeGuard.app** to **Applications**, and open it.
+2. Collapse the ChatGPT sidebar with the toolbar button or **⌘⇧S**. Move your pointer toward the Dock to check that the sidebar stays closed.
+3. If it still opens, click the shield in the menu bar, turn on **Show Protected Area**, and increase **Protected Width** from 16 to 24 points.
 
-EdgeGuard is a macOS menu bar app. It places a narrow, nearly invisible [panel](Sources/EdgeGuard.swift) over that area. As your pointer moves toward the Dock, the panel receives the hover events that would otherwise reopen the sidebar.
+The sidebar button and shortcut still work. For automatic startup, choose **Launch with ChatGPT** in the shield menu.
 
-The panel follows the ChatGPT window as it moves or resizes. It sits directly above ChatGPT, so the Dock and other windows in front remain clickable. You can still open the sidebar with the toolbar button or **⌘⇧S**.
+## How does EdgeGuard work?
 
-The protected strip (16 points wide by default) also blocks clicks and scrolling. Hold **Option** to temporarily let them through.
+EdgeGuard places a narrow, nearly invisible [macOS panel](Sources/EdgeGuard.swift) over the left edge of the frontmost ChatGPT window. The panel receives the hover events and follows the window as it moves or resizes. It stays below the Dock and any windows in front of ChatGPT.
 
-## Install
+The panel also intercepts clicks and scrolling along that edge. **Hold Option** to temporarily let them through.
 
-Unzip the download, drag **EdgeGuard.app** to **Applications**, and open it. Click the shield in the menu bar to adjust the protected width or enable **Launch with ChatGPT**.
+EdgeGuard leaves ChatGPT unchanged and needs no Accessibility or Screen Recording permissions.
 
 <details>
 <summary>Build from source with Swift 6</summary>
